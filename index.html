@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="ti ti-books"></i></span>
+      <span class="brand-name">LearnLog</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="identity"><i class="ti ti-user-circle"></i><span>Identity</span></button>
+      <button class="nav-item" data-tab="skills"><i class="ti ti-sparkles"></i><span>Skills</span></button>
+      <button class="nav-item" data-tab="log"><i class="ti ti-notebook"></i><span>Learning Log</span></button>
+      <button class="nav-item" data-tab="artifacts"><i class="ti ti-files"></i><span>Artifacts</span></button>
+      <button class="nav-item" data-tab="reflect"><i class="ti ti-writing"></i><span>Reflect</span></button>
+      <button class="nav-item" data-tab="goals"><i class="ti ti-target"></i><span>Goals</span></button>
+      <button class="nav-item" data-tab="snapshot"><i class="ti ti-chart-bar"></i><span>Snapshot</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-export" onclick="exportPortfolio()"><i class="ti ti-download"></i> Export</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top-bar">
+      <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+      <div class="top-bar-title" id="top-bar-title">Identity</div>
+      <div class="momentum-pill">
+        <span class="momentum-dot" id="momentum-dot"></span>
+        <span id="momentum-pct">0%</span> complete
+      </div>
+    </header>
+
+    <!-- IDENTITY -->
+    <section class="tab-panel active" id="tab-identity">
+      <div class="panel-hero">
+        <h1 class="panel-title">Who I Am as a Learner</h1>
+        <p class="panel-sub">Your foundation — the context that shapes everything else</p>
+      </div>
+      <div class="card-grid">
+        <div class="card span-2">
+          <div class="card-label"><i class="ti ti-user"></i> Personal details</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Full name</label>
+              <input type="text" id="name" placeholder="Your name" oninput="updateSnapshot()">
+            </div>
+            <div class="form-field">
+              <label>Current role / field</label>
+              <input type="text" id="role" placeholder="e.g. UX Designer, Data Analyst" oninput="updateSnapshot()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Portfolio period — from</label>
+              <input type="text" id="period-from" placeholder="e.g. Jan 2025">
+            </div>
+            <div class="form-field">
+              <label>Portfolio period — to</label>
+              <input type="text" id="period-to" placeholder="e.g. Dec 2025">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><i class="ti ti-brain"></i> How I learn best</div>
+          <textarea id="learnstyle" placeholder="Hands-on? Structured courses? Mentorship? Visual learning?"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-flame"></i> Why I'm investing in learning now</div>
+          <textarea id="motivation" placeholder="What's driving this season of growth for you?" oninput="updateSnapshot()"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-mood-happy"></i> One word that describes my mindset</div>
+          <input type="text" id="mindset" placeholder="e.g. Curious, Rebuilding, Determined..." style="font-size:1.1rem;" oninput="updateSnapshot()">
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-star"></i> My north star for this period</div>
+          <textarea id="northstar" placeholder="The single outcome that would make this learning period a success..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="tab-panel" id="tab-skills">
+      <div class="panel-hero">
+        <h1 class="panel-title">Skill Map</h1>
+        <p class="panel-sub">Select areas you're developing, then rate your confidence</p>
+      </div>
+      <div class="skills-area">
+        <div class="skill-picker" id="skill-picker"></div>
+        <div class="skill-detail-panel" id="skill-detail-panel">
+          <div class="skill-detail-placeholder">
+            <i class="ti ti-hand-click" style="font-size:2rem; color:#c8b8f8;"></i>
+            <p>Select a skill to rate and reflect on it</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING LOG -->
+    <section class="tab-panel" id="tab-log">
+      <div class="panel-hero">
+        <h1 class="panel-title">Learning Log</h1>
+        <p class="panel-sub">Track every course, book, event, or conversation that taught you something</p>
+      </div>
+      <div class="log-controls">
+        <button class="btn-primary" onclick="addLogEntry()"><i class="ti ti-plus"></i> Add entry</button>
+        <select id="log-filter" onchange="filterLog()">
+          <option value="all">All types</option>
+          <option value="Course">Course</option>
+          <option value="Book">Book</option>
+          <option value="Project">Project</option>
+          <option value="Mentor">Mentor/Coaching</option>
+          <option value="Event">Event/Conference</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="log-list" id="log-list">
+        <div class="log-empty"><i class="ti ti-notebook" style="font-size:2rem;"></i><p>No entries yet. Add your first learning entry!</p></div>
+      </div>
+    </section>
+
+    <!-- ARTIFACTS -->
+    <section class="tab-panel" id="tab-artifacts">
+      <div class="panel-hero">
+        <h1 class="panel-title">Evidence & Artifacts</h1>
+        <p class="panel-sub">Collect proof of your growth — projects, certificates, feedback, creations</p>
+      </div>
+      <button class="btn-primary" onclick="addArtifact()"><i class="ti ti-plus"></i> Add artifact</button>
+      <div class="artifact-grid" id="artifact-grid">
+        <div class="log-empty" style="grid-column:1/-1"><i class="ti ti-files" style="font-size:2rem;"></i><p>No artifacts yet. Add links, descriptions of work, or certificates.</p></div>
+      </div>
+    </section>
+
+    <!-- REFLECT -->
+    <section class="tab-panel" id="tab-reflect">
+      <div class="panel-hero">
+        <h1 class="panel-title">Reflection Space</h1>
+        <p class="panel-sub">The moments that shaped your learning this period</p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label"><i class="ti ti-trophy"></i> Biggest win</div>
+          <textarea id="win" placeholder="Something you're proud of — however small..." oninput="updateSnapshot()"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-barrier-block"></i> Biggest challenge</div>
+          <textarea id="challenge" placeholder="What pushed back? What did you struggle with?"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-bulb"></i> Unexpected lesson</div>
+          <textarea id="unexpected" placeholder="Something you didn't plan to learn but did..."></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-repeat"></i> What I'd do differently</div>
+          <textarea id="differently" placeholder="If you could rewind, what would you change?"></textarea>
+        </div>
+        <div class="card span-2">
+          <div class="card-label"><i class="ti ti-writing"></i> Deep reflection — prompts</div>
+          <div class="prompt-chips" id="prompt-chips"></div>
+          <textarea id="reflection-notes" placeholder="Write freely here — this space is just for you..." style="min-height:140px;" oninput="updateSnapshot()"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="tab-panel" id="tab-goals">
+      <div class="panel-hero">
+        <h1 class="panel-title">Goals & Intentions</h1>
+        <p class="panel-sub">Set meaningful targets and track your progress</p>
+      </div>
+      <div class="card-grid">
+        <div class="card span-2">
+          <div class="card-label" style="margin-bottom:1rem;"><i class="ti ti-target"></i> Learning goals <button class="btn-inline" onclick="addGoal()"><i class="ti ti-plus"></i> Add</button></div>
+          <div id="goals-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-calendar"></i> Next 90-day priority</div>
+          <input type="text" id="priority" placeholder="One thing I will commit to...">
+          <div style="margin-top:12px;" class="card-label"><i class="ti ti-repeat"></i> Weekly habit</div>
+          <textarea id="weekly" placeholder="Specific, doable actions each week..." style="margin-top:8px;"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-label"><i class="ti ti-flag"></i> How I'll know I've succeeded</div>
+          <textarea id="success" placeholder="What does success look, feel, or sound like?"></textarea>
+          <div style="margin-top:12px;" class="card-label"><i class="ti ti-users"></i> Who will support me</div>
+          <input type="text" id="support" placeholder="Mentors, peers, communities..." style="margin-top:8px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- SNAPSHOT -->
+    <section class="tab-panel" id="tab-snapshot">
+      <div class="panel-hero">
+        <h1 class="panel-title">Portfolio Snapshot</h1>
+        <p class="panel-sub">Your learning at a glance</p>
+      </div>
+      <div class="snapshot-layout">
+        <div class="snap-hero-card" id="snap-hero-card">
+          <div class="snap-name" id="snap-name">Your Name</div>
+          <div class="snap-role" id="snap-role">Your Role</div>
+          <div class="snap-mindset" id="snap-mindset">"–"</div>
+          <div class="snap-period" id="snap-period">Portfolio Period</div>
+        </div>
+        <div class="snap-stats">
+          <div class="stat-card"><div class="stat-val" id="stat-skills">0</div><div class="stat-label">Skills tracked</div></div>
+          <div class="stat-card"><div class="stat-val" id="stat-log">0</div><div class="stat-label">Log entries</div></div>
+          <div class="stat-card"><div class="stat-val" id="stat-artifacts">0</div><div class="stat-label">Artifacts</div></div>
+          <div class="stat-card"><div class="stat-val" id="stat-goals">0/0</div><div class="stat-label">Goals done</div></div>
+        </div>
+        <div class="snap-skills-chart" id="snap-skills-chart">
+          <div class="card-label" style="margin-bottom:1rem;"><i class="ti ti-chart-bar"></i> Skill confidence</div>
+          <div id="snap-bars"></div>
+        </div>
+        <div class="card" style="align-self:start;">
+          <div class="card-label"><i class="ti ti-star"></i> North star</div>
+          <p id="snap-northstar" style="font-size:0.95rem; color:#c8b8f8; font-style:italic; margin:8px 0 0;">Not set yet</p>
+          <div class="card-label" style="margin-top:1rem;"><i class="ti ti-trophy"></i> Biggest win</div>
+          <p id="snap-win" style="font-size:0.9rem; color:#a0a0b0; margin:8px 0 0;">–</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOG MODAL -->
+  <div class="modal-overlay" id="log-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header"><h3>Learning Entry</h3><button onclick="closeModal('log-modal')"><i class="ti ti-x"></i></button></div>
+      <div class="form-field"><label>Title</label><input type="text" id="log-title" placeholder="e.g. Coursera UX Design Course"></div>
+      <div class="form-field"><label>Type</label>
+        <select id="log-type">
+          <option>Course</option><option>Book</option><option>Project</option><option>Mentor</option><option>Event</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Date</label><input type="text" id="log-date" placeholder="e.g. March 2025"></div>
+        <div class="form-field"><label>Hours invested</label><input type="number" id="log-hours" placeholder="0" min="0"></div>
+      </div>
+      <div class="form-field"><label>Key takeaway</label><textarea id="log-takeaway" placeholder="What's the most important thing you learned?"></textarea></div>
+      <div class="form-field"><label>Link (optional)</label><input type="url" id="log-link" placeholder="https://..."></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('log-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveLogEntry()">Save entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIFACT MODAL -->
+  <div class="modal-overlay" id="artifact-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header"><h3>Evidence / Artifact</h3><button onclick="closeModal('artifact-modal')"><i class="ti ti-x"></i></button></div>
+      <div class="form-field"><label>Title</label><input type="text" id="art-title" placeholder="e.g. Capstone project, Certificate, Feedback received"></div>
+      <div class="form-field"><label>Type</label>
+        <select id="art-type">
+          <option>Project</option><option>Certificate</option><option>Presentation</option><option>Writing</option><option>Feedback</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Description</label><textarea id="art-desc" placeholder="Describe this artifact and what it demonstrates..."></textarea></div>
+      <div class="form-field"><label>Link (optional)</label><input type="url" id="art-link" placeholder="https://..."></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('artifact-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveArtifact()">Save artifact</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
